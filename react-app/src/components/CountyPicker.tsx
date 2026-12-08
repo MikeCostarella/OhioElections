@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { COUNTIES } from "../data/counties";
 import { STATE_REPORTS, type StateReportId } from "./StatewideReports";
+import CsvGate from "./CsvGate";
 
 interface Props {
   loaded: string[];
@@ -26,7 +27,7 @@ export default function CountyPicker({ loaded, onPick, statewide, onStatewide }:
       <section className="statewide-panel" aria-labelledby="statewide-title">
         <div className="statewide-head">
           <h2 id="statewide-title">Statewide reports</h2>
-          <span className="sub">All 88 counties, from the Secretary of State's election-night feed · every table downloads as CSV</span>
+          <span className="sub">All 88 counties, from the Secretary of State's election-night feed<CsvGate> · every table downloads as CSV</CsvGate></span>
         </div>
         <div className="statewide-grid">
           {STATE_REPORTS.map((r) => (

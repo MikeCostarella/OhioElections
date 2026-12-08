@@ -3,6 +3,7 @@ import type { Ballot, Contest, Election, Issue, IssueResult, ResultsFile } from 
 import { COUNTIES, type County } from "../data/counties";
 import { fmtInt, loadStateResults, longDate, pct, share } from "../data/load";
 import StatewideReports, { STATE_REPORTS, type StateReportId } from "./StatewideReports";
+import CsvGate from "./CsvGate";
 
 interface Props {
   /** Null on the statewide page (#/reports): only the All-of-Ohio reports are offered. */
@@ -55,7 +56,11 @@ function Bar({ v, lead }: { v: number; lead?: boolean }) {
 }
 
 function ExportBtn({ onClick }: { onClick: () => void }) {
-  return <button type="button" className="csv-btn" onClick={onClick} title="Download this table as CSV">⬇ CSV</button>;
+  return (
+    <CsvGate>
+      <button type="button" className="csv-btn" onClick={onClick} title="Download this table as CSV">⬇ CSV</button>
+    </CsvGate>
+  );
 }
 
 /**

@@ -2,6 +2,7 @@ import { useMemo, useState } from "react";
 import type { Ballot, Contest, ResultsFile } from "../data/types";
 import { COUNTIES, type County } from "../data/counties";
 import { fmtInt, pct, share, shortTime } from "../data/load";
+import CsvGate from "./CsvGate";
 
 /* Statewide reports: the Secretary of State's file, all 88 counties. Shared helpers live in ReportsView; the few
    needed here are duplicated rather than exported, so each file reads on its own. */
@@ -29,7 +30,11 @@ function Bar({ v, lead }: { v: number; lead?: boolean }) {
   return <span className={`rbar${lead ? " lead" : ""}`} aria-hidden="true"><span style={{ width: `${Math.max(0, Math.min(100, v))}%` }} /></span>;
 }
 function ExportBtn({ onClick }: { onClick: () => void }) {
-  return <button type="button" className="csv-btn" onClick={onClick} title="Download this table as CSV">⬇ CSV</button>;
+  return (
+    <CsvGate>
+      <button type="button" className="csv-btn" onClick={onClick} title="Download this table as CSV">⬇ CSV</button>
+    </CsvGate>
+  );
 }
 
 export type StateReportId = "results" | "counties" | "turnout" | "lean";
