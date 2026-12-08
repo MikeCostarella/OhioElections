@@ -15,6 +15,30 @@ const MY_WEBSITE_URL = "https://mikecostarella.github.io/MyWebSite/";
 const COUNTIES_HUB_URL = "https://mikecostarella.github.io/OhioCounties/";
 const ELECTION_STATS_URL = "https://mikecostarella.github.io/CurrentElectionStatistics/";
 
+// Statewide "State of Ohio" apps, the same list in every fleet app's My Ohio Pages section.
+const OHIO_PAGES: { label: string; url: string }[] = [
+  { label: "Ambulance Services", url: "https://mikecostarella.github.io/OhioAmbulanceServices/" },
+  { label: "Brownfields", url: "https://mikecostarella.github.io/OhioBrownfields/" },
+  { label: "Cannabis Licenses", url: "https://mikecostarella.github.io/OhioCannabisLicenses/" },
+  { label: "Corrections", url: "https://mikecostarella.github.io/OhioCorrections/" },
+  { label: "Counties Hub", url: "https://mikecostarella.github.io/OhioCounties/" },
+  { label: "Courts", url: "https://mikecostarella.github.io/OhioCourts/" },
+  { label: "Data Centers", url: "https://mikecostarella.github.io/OhioDataCenters/" },
+  { label: "Elections (ballots)", url: "https://mikecostarella.github.io/OhioElections/" },
+  { label: "Health Insurers", url: "https://mikecostarella.github.io/OhioHealthInsurers/" },
+  { label: "Hospitals", url: "https://mikecostarella.github.io/OhioHospitals/" },
+  { label: "Income Tax Map", url: "https://mikecostarella.github.io/OhioIncomeTaxes/" },
+  { label: "Jurisdictions", url: "https://mikecostarella.github.io/OhioJurisdictions/" },
+  { label: "Learning Institutions", url: "https://mikecostarella.github.io/OhioLearningInstitutions/" },
+  { label: "Liquor Permits", url: "https://mikecostarella.github.io/OhioLiquorPermits/" },
+  { label: "Public Libraries", url: "https://mikecostarella.github.io/OhioLibraries/" },
+  { label: "Public Water Systems", url: "https://mikecostarella.github.io/OhioPublicWaterSystems/" },
+  { label: "School Districts", url: "https://mikecostarella.github.io/OhioSchoolDistricts/" },
+  { label: "Schools", url: "https://mikecostarella.github.io/OhioSchools/" },
+  { label: "Sports Venues", url: "https://mikecostarella.github.io/OhioSportsVenues/" },
+  { label: "State Vendors", url: "https://mikecostarella.github.io/OhioStateVendors/" },
+];
+
 interface Props {
   view: AppView;
   onViewChange: (v: AppView) => void;
@@ -24,11 +48,11 @@ interface Props {
 
 /**
  * The fleet's hamburger accordion menu: View, County (this county's other
- * fleet apps), Links. Opens on click; closes on outside click or Escape.
+ * fleet apps), My Ohio Pages, Links. Opens on click; closes on outside click or Escape.
  */
 export default function MainMenu({ view, onViewChange, county, onChooseCounty }: Props) {
   const [open, setOpen] = useState(false);
-  const [collapsed, setCollapsed] = useState<Set<string>>(() => new Set(["Links"]));
+  const [collapsed, setCollapsed] = useState<Set<string>>(() => new Set(["My Ohio Pages", "Links"]));
   const ref = useRef<HTMLDivElement | null>(null);
 
   useEffect(() => {
@@ -77,6 +101,11 @@ export default function MainMenu({ view, onViewChange, county, onChooseCounty }:
               <a className="menu-item menu-link" role="menuitem" href={votersUrl(county)} target="_blank" rel="noopener noreferrer">{county.name} County Voters ↗</a>
             </Section>
           )}
+          <Section title="My Ohio Pages">
+            {OHIO_PAGES.map((pg) => (
+              <a key={pg.url} className="menu-item menu-link" role="menuitem" href={pg.url} target="_blank" rel="noopener noreferrer">{pg.label} ↗</a>
+            ))}
+          </Section>
           <Section title="Links">
             <a className="menu-item menu-link" role="menuitem" href={COUNTIES_HUB_URL} target="_blank" rel="noopener noreferrer">Ohio Counties hub ↗</a>
             <a className="menu-item menu-link" role="menuitem" href={ELECTION_STATS_URL} target="_blank" rel="noopener noreferrer">Current Election Statistics ↗</a>
